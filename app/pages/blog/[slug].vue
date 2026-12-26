@@ -105,8 +105,45 @@ const { data: post, pending } = await useAsyncData(
 
 const formattedDate = computed(() => post.value ? formatBlogPostDate(post.value.date, locale.value) : "")
 
+const siteUrl = useRuntimeConfig().public.siteUrl
+
 useSeoMeta({
   title: () => post.value?.title ?? "Blog",
   description: () => post.value?.description,
+  ogType: () => (post.value ? "article" : "website"),
+  ogTitle: () => post.value?.title ?? "Alexis Udycz - Blog",
+  ogDescription: () => post.value?.description,
+  ogImage: () => (post.value?.image ? `${siteUrl}${post.value.image}` : `${siteUrl}/images/avatar.png`),
+  articlePublishedTime: () => post.value?.date,
+})
+
+// Structured data for the article (BlogPosting)
+useHead(() => {
+  const current = post.value
+  if (!current) {
+    return { script: [] }
+  }
+  return {
+    script: [
+      {
+        type: "application/ld+json",
+        innerHTML: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": current.title,
+          "description": current.description,
+          "datePublished": current.date,
+          "inLanguage": locale.value,
+          "image": current.image ? `${siteUrl}${current.image}` : `${siteUrl}/images/avatar.png`,
+          "author": {
+            "@type": "Person",
+            "name": "Alexis Udycz",
+            "url": siteUrl,
+          },
+          "mainEntityOfPage": `${siteUrl}${route.path}`,
+        }),
+      },
+    ],
+  }
 })
 </script>

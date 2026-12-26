@@ -17,7 +17,7 @@
 </template>
 
 <script lang="ts" setup>
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 
 const { data: posts, pending } = await useAsyncData(
   "blog-posts",
@@ -29,7 +29,12 @@ const { data: posts, pending } = await useAsyncData(
   { watch: [locale] },
 )
 
-useHead({
-  title: "Blog",
+useHead(() => ({
+  title: t("blog.title"),
+}))
+
+useSeoMeta({
+  ogTitle: "Alexis Udycz - Blog",
+  ogDescription: () => t("blog.description"),
 })
 </script>

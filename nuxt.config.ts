@@ -20,15 +20,17 @@ export default defineNuxtConfig({
     bundle: {
       optimizeTranslationDirective: false,
     },
+    // Absolute base URL, used to generate canonical / hreflang / OG URLs
+    baseUrl: "https://udycz.dev",
     locales: [
       {
         code: "en",
-        iso: "en-US",
+        language: "en-US",
         name: "English",
       },
       {
         code: "fr",
-        iso: "fr-FR",
+        language: "fr-FR",
         name: "Français",
       },
     ],
@@ -37,7 +39,7 @@ export default defineNuxtConfig({
       localeDetector: "./localeDetector.ts",
     },
   },
-  ssr: false,
+  ssr: true,
   devtools: { enabled: false },
   router: {
     options: {
@@ -47,6 +49,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       appVersion: "1.2.1",
+      // Canonical site URL, used for sitemap, llms.txt and absolute meta URLs
+      siteUrl: "https://udycz.dev",
     },
   },
   compatibilityDate: "2026-08-09",

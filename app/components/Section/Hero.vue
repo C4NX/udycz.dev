@@ -10,9 +10,9 @@
             alt="Alexis Udycz"
             class="w-40 h-40 mx-auto animate-scale-in mask mask-squircle select-none"
           />
-          <p class="text-6xl font-extrabold hover:scale-110 transform duration-200 cursor-default select-none">
+          <h1 class="text-6xl font-extrabold hover:scale-110 transform duration-200 cursor-default select-none">
             {{ $portfolio.firstName }} {{ $portfolio.lastName }}
-          </p>
+          </h1>
           <p>
             {{ $t('hero.title', { age: getAgeFromBirthDate($portfolio.birthDate) }) }}
           </p>
@@ -24,6 +24,7 @@
               v-for="link in $portfolio.links"
               :key="link.name"
               :href="link.href"
+              :aria-label="link.name"
               target="_blank"
               rel="noopener noreferrer"
               class="hover:scale-105 transform duration-200 text-neutral-800 dark:text-neutral-200"

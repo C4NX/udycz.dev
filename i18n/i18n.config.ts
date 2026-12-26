@@ -8,6 +8,7 @@ export default defineI18nConfig(() => ({
         seemore: "En savoir plus",
         seemoreCount: "{count} projets en plus...",
         underconstruction: "Cette page est en construction. Revenez plus tard s'il vous plaît.",
+        siteDescription: "Portfolio d'Alexis Udycz — étudiant et développeur full-stack à Reims. Projets, compétences techniques et articles de blog.",
       },
       header: {
         about: "À propos",
@@ -27,6 +28,7 @@ export default defineI18nConfig(() => ({
       },
       project: {
         "title": "Projets",
+        "description": "Une sélection de mes projets personnels et professionnels.",
         "status": {
           inprogress: "En cours",
           completed: "Terminé",
@@ -67,6 +69,7 @@ export default defineI18nConfig(() => ({
       },
       blog: {
         title: "Blog",
+        description: "Articles, tutoriels et retours d'expérience sur le développement web, mes projets et mon homelab.",
         tags: "Tags",
         emptyTitle: "Aucun article pour le moment",
         empty: "Revenez plus tard !",
@@ -91,6 +94,7 @@ export default defineI18nConfig(() => ({
         seemore: "See more",
         seemoreCount: "{count} more...",
         underconstruction: "This page is under construction. Please come back later.",
+        siteDescription: "Portfolio of Alexis Udycz — full-stack developer and engineering student in Reims. Projects, technical skills and blog posts.",
       },
       header: {
         about: "About",
@@ -110,6 +114,7 @@ export default defineI18nConfig(() => ({
       },
       project: {
         "title": "Projects",
+        "description": "A selection of my personal and professional projects.",
         "status": {
           inprogress: "In Progress",
           completed: "Completed",
@@ -150,6 +155,7 @@ export default defineI18nConfig(() => ({
       },
       blog: {
         title: "Blog",
+        description: "Articles, tutorials and feedback about web development, my projects and my homelab.",
         tags: "Tags",
         emptyTitle: "No posts yet",
         empty: "Come back later!",
