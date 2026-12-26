@@ -1,15 +1,21 @@
 <template>
   <div class="card bg-base-100 shadow-xl hover:shadow-2xl transition-all duration-300 rounded-xl overflow-hidden">
-    <figure
-      v-if="item.imageSrc"
-      class="h-32 sm:h-40 md:h-48 lg:h-60 overflow-hidden"
-    >
+    <figure class="h-32 sm:h-40 md:h-48 lg:h-60 overflow-hidden bg-base-200">
       <img
+        v-if="item.imageSrc"
         :src="item.imageSrc"
         :alt="$t(`project.${item.id}.name`)"
         class="object-cover w-full h-full transform hover:scale-105 transition-transform duration-500 select-none"
         loading="lazy"
       >
+      <!-- Placeholder when no image is provided: same size, plain background,
+           centered title (daisyUI centers .card figure content) -->
+      <span
+        v-else
+        class="text-base-content/60 font-bold text-lg text-center px-4 line-clamp-2 select-none"
+      >
+        {{ $t(`project.${item.id}.name`) }}
+      </span>
     </figure>
     <div class="card-body p-5">
       <h2 class="card-title text-lg sm:text-xl font-bold flex-wrap gap-y-2 justify-between">
@@ -35,7 +41,7 @@
         <div
           v-for="tech in item.tags"
           :key="tech.name"
-          class="badge badge-outline badge-sm px-3 py-1 rounded-full text-xs font-medium hover:bg-primary hover:text-white transition-colors"
+          class="badge badge-outline badge-sm px-3 py-1 rounded-full text-xs font-medium capitalize hover:bg-primary hover:text-white transition-colors"
         >
           {{ tech.name }}
         </div>

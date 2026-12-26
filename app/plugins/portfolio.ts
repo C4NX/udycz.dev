@@ -51,11 +51,6 @@ const technologies = {
     icon: "skill-icons:docker",
     href: "https://www.docker.com/",
   },
-  kotlin: {
-    name: "Kotlin",
-    icon: "skill-icons:kotlin-light",
-    href: "https://kotlinlang.org/",
-  }
 }
 
 const otherTechnologies = {
@@ -73,7 +68,12 @@ const otherTechnologies = {
     name: "DevOps",
     icon: "mdi:server",
     href: "https://en.wikipedia.org/wiki/DevOps",
-  }
+  },
+  kotlin: {
+    name: "Kotlin",
+    icon: "skill-icons:kotlin-light",
+    href: "https://kotlinlang.org/",
+  },
 }
 
 const portfolio: Portfolio = {
@@ -150,11 +150,11 @@ const portfolio: Portfolio = {
     },
     {
       id: "cliche-android",
-      tags: [technologies.kotlin, technologies.supabase],
+      tags: [otherTechnologies.kotlin, technologies.supabase],
       status: ProjectStatus.Completed,
       sourceHref: "https://github.com/C4NX/cliche",
       imageSrc: "/images/projects/cliche-android/cover.png",
-    }
+    },
   ],
 }
 

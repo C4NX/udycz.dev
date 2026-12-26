@@ -7,7 +7,7 @@
       <button
         v-for="tag in allTags"
         :key="tag.name"
-        :class="{ 'badge badge-outline badge-lg flex gap-2 items-center justify-center transition duration-200 cursor-pointer': true, 'badge-primary': selectedTags.includes(tag.name), 'badge-secondary': !selectedTags.includes(tag.name) }"
+        :class="{ 'badge badge-outline badge-lg flex gap-2 items-center justify-center transition duration-200 cursor-pointer capitalize': true, 'badge-primary': selectedTags.includes(tag.name), 'badge-secondary': !selectedTags.includes(tag.name) }"
         @click="toggleTag(tag.name)"
       >
         <Icon :name="tag.icon" />
