@@ -18,11 +18,11 @@
     "@nuxt/icon": "1.10.3",
     "@nuxt/image": "1.8.1",
     "@nuxtjs/i18n": "9.5.6",
-    "@tailwindcss/vite": "^4.3.3",
+    "@tailwindcss/vite": "^4.3.5",
     "better-sqlite3": "^13.2.0",
     "eslint": "^9.39.5",
-    "nuxt": "^4.6.1",
-    "tailwindcss": "^4.3.3",
+    "nuxt": "^4.7.1",
+    "tailwindcss": "^4.3.5",
     "vue": "latest",
     "vue-router": "latest",
     "zod": "^4.6.7"
@@ -30,7 +30,7 @@
   "packageManager": "pnpm@11.21.0",
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.20",
-    "daisyui": "^5.7.16",
+    "daisyui": "^5.8.3",
     "typescript": "^5.9.3",
     "vue-tsc": "^3.4.4"
   },

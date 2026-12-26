@@ -21,7 +21,10 @@
               v-for="link in links"
               :key="link.nameI18n"
             >
-              <NuxtLinkLocale :to="link.href">
+              <NuxtLinkLocale
+                :to="link.href"
+                aria-current-value="false"
+              >
                 {{ $t(link.nameI18n) }}
               </NuxtLinkLocale>
             </li>
@@ -41,6 +44,7 @@
             <NuxtLinkLocale
               :to="link.href"
               class="hover:underline"
+              aria-current-value="false"
             >
               {{ $t(link.nameI18n) }}
             </NuxtLinkLocale>
@@ -67,6 +71,10 @@
 </template>
 
 <script lang="ts" setup>
+// The nav links above use aria-current-value="false": since daisyUI 5.8, menu
+// items with [aria-current] get a solid "active" background, which clashes with
+// this header design (and "/#about" is wrongly considered active on the home
+// page). Opting out restores the previous look (hover:underline only).
 const links = [
   { nameI18n: "header.about", href: "/#about" },
   { nameI18n: "header.project", href: "/projects" },
