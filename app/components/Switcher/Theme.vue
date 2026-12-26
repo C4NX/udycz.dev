@@ -1,10 +1,12 @@
 <template>
   <label
-    class="swap swap-rotate btn btn-ghost"
+    class="swap swap-rotate btn btn-ghost btn-circle"
     aria-label="Toggle theme"
   >
     <input
       type="checkbox"
+      class="theme-controller"
+      value="business"
       :checked="isDarkTheme"
       @change="toggleTheme"
     >
@@ -21,8 +23,11 @@
   </label>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, onMounted, watch } from "vue"
+
+const DARK_THEME = "business"
+const LIGHT_THEME = "corporate"
 
 const isDarkTheme = ref(false)
 
@@ -31,16 +36,19 @@ const toggleTheme = () => {
 }
 
 const updateTheme = () => {
-  document.body.setAttribute("data-theme", isDarkTheme.value ? "business" : "corporate")
+  document.documentElement.setAttribute(
+    "data-theme",
+    isDarkTheme.value ? DARK_THEME : LIGHT_THEME,
+  )
 }
 
 onMounted(() => {
-  const currentTheme = document.body.getAttribute("data-theme")
+  const currentTheme = document.documentElement.getAttribute("data-theme")
   if (currentTheme) {
-    isDarkTheme.value = currentTheme === "business"
+    isDarkTheme.value = currentTheme === DARK_THEME
   }
   else {
-    isDarkTheme.value = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+    isDarkTheme.value = window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false
   }
   updateTheme()
 })

@@ -3,7 +3,7 @@
     <SectionHero />
     <div
       id="about"
-      class="bg-base-100 rounded-lg mx-0 mb-0 md:mx-10 shadow-none md:shadow-lg md:mb-10 p-5 border border-base-200 space-y-10"
+      class="section-container"
     >
       <SectionTitle titlei18n="about.title">
         <SectionAbout />
@@ -52,3 +52,20 @@ useHead({
   ],
 })
 </script>
+
+<style scoped>
+@reference "~/assets/css/main.css";
+
+/* Establish cascade layer order explicitly: in dev, SFC styles are injected
+   independently of main.css, and whichever loads first fixes the layer order.
+   Without this, `components` can be ordered before `base`, letting the preflight
+   reset (* { padding: 0 }) override component classes. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  /* Content section container (home page about/tech/projects wrapper) */
+  .section-container {
+    @apply bg-base-100 rounded-lg mx-0 mb-0 md:mx-10 shadow-none md:shadow-lg md:mb-10 p-5 border border-base-200 space-y-10;
+  }
+}
+</style>

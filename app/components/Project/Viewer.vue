@@ -1,13 +1,16 @@
 <template>
   <div v-if="props.showTags ?? true">
-    <div class="flex gap-4 items-center flex-wrap p-4 mb-4 bg-base-200 rounded-lg">
+    <div class="filter-bar">
       <h2 class="font-bold">
         {{ $t('project.tags') }} :
       </h2>
       <button
         v-for="tag in allTags"
         :key="tag.name"
-        :class="{ 'badge badge-outline badge-lg flex gap-2 items-center justify-center transition duration-200 cursor-pointer capitalize': true, 'badge-primary': selectedTags.includes(tag.name), 'badge-secondary': !selectedTags.includes(tag.name) }"
+        :class="[
+          'badge badge-outline badge-lg badge-filter',
+          selectedTags.includes(tag.name) ? 'badge-primary' : 'badge-secondary',
+        ]"
         @click="toggleTag(tag.name)"
       >
         <Icon :name="tag.icon" />
@@ -23,7 +26,7 @@
   </p>
   <div
     v-else
-    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-5"
+    class="grid-cards"
   >
     <ProjectCard
       v-for="item in displayedItems"
@@ -43,7 +46,7 @@
       <Icon
         name="mdi:arrow-right"
         size="24"
-        class="translate-x-[5px] duration-200 group-hover:translate-x-[10px] motion-reduce:transition-none"
+        class="arrow-slide"
       />
     </NuxtLink>
   </h2>
@@ -78,7 +81,10 @@ const undisplayedCount = computed(() => props.items.length - displayedItems.valu
  * Refreshes the displayed items based on the selected tags and other props
  */
 const refreshDisplayedItems = () => {
-  let filteredItems = props.items.filter(item => selectedTags.value.length === 0 || item.tags.some(tag => selectedTags.value.includes(tag.name)))
+  let filteredItems = props.items.filter(
+    item => selectedTags.value.length === 0
+      || item.tags.some(tag => selectedTags.value.includes(tag.name)),
+  )
   if (props.showLimit && props.showLimit > 0) {
     filteredItems = filteredItems.slice(0, props.showLimit)
   }
@@ -102,8 +108,47 @@ const toggleTag = (tag: string) => {
 // Watch for changes in the items prop and refresh displayed items
 // (getter form: watching props.items directly is an invalid watch source)
 watch(() => props.items, () => {
-  const uniqueTagNames = Array.from(new Set(props.items.flatMap(item => item.tags.map(tag => tag.name))))
-  allTags.value = uniqueTagNames.map(name => props.items.flatMap(item => item.tags).find(tag => tag.name === name)).filter((tag): tag is Tag => tag !== undefined)
+  const uniqueTagNames = Array.from(
+    new Set(props.items.flatMap(item => item.tags.map(tag => tag.name))),
+  )
+  allTags.value = uniqueTagNames
+    .map(name => props.items.flatMap(item => item.tags).find(tag => tag.name === name))
+    .filter((tag): tag is Tag => tag !== undefined)
   refreshDisplayedItems()
 }, { immediate: true })
 </script>
+
+<style scoped>
+@reference "~/assets/css/main.css";
+
+/* Establish cascade layer order explicitly: in dev, SFC styles are injected
+   independently of main.css, and whichever loads first fixes the layer order.
+   Without this, `components` can be ordered before `base`, letting the preflight
+   reset (* { padding: 0 }) override component classes. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  /* Filter bar with tag buttons */
+  .filter-bar {
+    @apply flex gap-4 items-center flex-wrap p-4 mb-4 bg-base-200 rounded-lg;
+  }
+
+  /* Clickable filter badge utilities (used with daisyUI `badge badge-outline badge-lg`) */
+  .badge-filter {
+    @apply flex gap-2 items-center justify-center transition duration-200 cursor-pointer capitalize;
+  }
+
+  /* Responsive grid for card listings */
+  .grid-cards {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5;
+  }
+
+  /* Arrow icon that slides right on group hover */
+  .arrow-slide {
+    @apply translate-x-[5px] duration-200 motion-reduce:transition-none;
+  }
+  .group:hover .arrow-slide {
+    @apply translate-x-[10px];
+  }
+}
+</style>

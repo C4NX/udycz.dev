@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="allTags.length > 0"
-    class="flex gap-4 items-center flex-wrap p-4 mb-4 bg-base-200 rounded-lg"
+    class="filter-bar"
   >
     <h2 class="font-bold">
       {{ $t("blog.tags") }} :
@@ -9,7 +9,10 @@
     <button
       v-for="tag in allTags"
       :key="tag"
-      :class="{ 'badge badge-outline badge-lg flex gap-2 items-center justify-center transition duration-200 cursor-pointer capitalize': true, 'badge-primary': selectedTags.includes(tag), 'badge-secondary': !selectedTags.includes(tag) }"
+      :class="[
+        'badge badge-outline badge-lg badge-filter',
+        selectedTags.includes(tag) ? 'badge-primary' : 'badge-secondary',
+      ]"
       @click="toggleTag(tag)"
     >
       {{ tag }}
@@ -17,7 +20,7 @@
   </div>
   <div
     v-if="displayedPosts.length === 0"
-    class="w-full max-w-xl mx-auto flex flex-col items-center justify-center text-center my-10 px-6 py-16 bg-base-100 rounded-lg border border-base-200 shadow-sm"
+    class="empty-state"
   >
     <Icon
       :name="posts.length === 0 ? 'mdi:newspaper-variant-outline' : 'mdi:filter-remove-outline'"
@@ -33,7 +36,7 @@
   </div>
   <div
     v-else
-    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+    class="grid-cards"
   >
     <BlogCard
       v-for="post in displayedPosts"
@@ -77,3 +80,35 @@ const toggleTag = (tag: string) => {
   }
 }
 </script>
+
+<style scoped>
+@reference "~/assets/css/main.css";
+
+/* Establish cascade layer order explicitly: in dev, SFC styles are injected
+   independently of main.css, and whichever loads first fixes the layer order.
+   Without this, `components` can be ordered before `base`, letting the preflight
+   reset (* { padding: 0 }) override component classes. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  /* Filter bar with tag buttons */
+  .filter-bar {
+    @apply flex gap-4 items-center flex-wrap p-4 mb-4 bg-base-200 rounded-lg;
+  }
+
+  /* Clickable filter badge utilities (used with daisyUI `badge badge-outline badge-lg`) */
+  .badge-filter {
+    @apply flex gap-2 items-center justify-center transition duration-200 cursor-pointer capitalize;
+  }
+
+  /* Responsive grid for card listings */
+  .grid-cards {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5;
+  }
+
+  /* Empty state placeholder */
+  .empty-state {
+    @apply w-full max-w-xl mx-auto flex flex-col items-center justify-center text-center my-10 px-6 py-16 bg-base-100 rounded-lg border border-base-200 shadow-sm;
+  }
+}
+</style>

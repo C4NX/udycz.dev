@@ -50,7 +50,9 @@
           @click="setLocaleAndSave(locale)"
         >
           <button :disabled="locale === currentLocale">
-            <span class="badge badge-sm badge-outline px-2 py-1 text-xs font-semibold rounded-full">
+            <span
+              class="badge badge-sm badge-outline px-2 py-1 text-xs font-semibold rounded-full"
+            >
               {{ locale }}
             </span>
             <span>{{ getLocaleName(locale) }}</span>

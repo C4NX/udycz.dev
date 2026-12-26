@@ -1,6 +1,8 @@
 <template>
   <header>
-    <div class="navbar fixed z-100 backdrop-blur-md bg-base-100/80">
+    <div
+      class="navbar fixed z-100 backdrop-blur-md bg-base-100/80"
+    >
       <div class="flex-1 flex justify-start items-center gap-1">
         <div class="dropdown sm:hidden">
           <div
@@ -36,7 +38,9 @@
         >
           udycz<span class="text-secondary">.dev</span>
         </NuxtLinkLocale>
-        <ul class="menu menu-horizontal px-1 hidden sm:inline-flex gap-1">
+        <ul
+          class="menu menu-horizontal px-1 hidden sm:inline-flex gap-1"
+        >
           <li
             v-for="link in links"
             :key="link.nameI18n"
